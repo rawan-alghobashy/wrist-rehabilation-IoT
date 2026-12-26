@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>MyoControl | Controls</title>
+
+    <style>
+        :root {
+            --background: #eef3f2;
+            --primary: #126d65;
+            --header: #102f36;
+            --text: #14343b;
+            --muted: #597379;
+            --border: #dce6e4;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            margin: 0;
+        }
+
+        header {
+            background: var(--header);
+            color: white;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand h1 {
+            margin: 0;
+            font-size: 30px;
+            letter-spacing: -1px;
+        }
+
+        .brand p {
+            margin: 4px 0 0;
+            color: #b4d1cd;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .mode-badge {
+            border: 1px solid #669c96;
+            border-radius: 30px;
+            padding: 10px 16px;
+            font-size: 13px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 26px;
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            padding-bottom: 7px;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            border-bottom-color: #a8c5c1;
+        }
+
+        nav a.active {
+            border-bottom-color: var(--primary);
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 36px 24px;
+        }
+
+        .eyebrow {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .page-heading {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: var(--muted);
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        section h2 {
+            font-size: 21px;
+            margin: 0 0 8px;
+        }
+
+        section h3 {
+            margin-top: 28px;
+        }
+
+        section p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin: 24px 0;
+        }
+
+        .status-card {
+            background: #f4f8f7;
+            border: 1px solid var(--border);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .status-card span {
+            display: block;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .status-card strong {
+            font-size: 22px;
+            color: var(--primary);
+            overflow-wrap: anywhere;
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        button,
+        select,
+        input {
+            font: inherit;
+            padding: 11px 16px;
+            border: 1px solid #a8c5c1;
+            border-radius: 8px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #0e5953;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        button.secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        button.secondary:hover {
+            background: #edf5f3;
+        }
+
+        button.danger {
+            background: #a13c38;
+            border-color: #a13c38;
+        }
+
+        button.danger:hover {
+            background: #842d2a;
+        }
+
+        input,
+        select {
+            background: white;
+            color: var(--text);
+        }
+
+        input[type="number"] {
+            width: 110px;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .speed-control label {
+            font-weight: 600;
+        }
+
+        .fault-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            border-bottom: 1px solid var(--border);
+            padding: 16px 0;
+        }
+
+        .fault-row:last-child {
+            border-bottom: none;
+        }
+
+        .fault-status {
+            display: block;
+            font-size: 13px;
+            margin-top: 4px;
+            color: var(--muted);
+        }
+
+        .notice {
+            background: #f8f6ee;
+            border: 1px solid #e5dcc4;
+            color: #795b24;
+            padding: 16px;
+            border-radius: 10px;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .session-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        #message {
+            position: sticky;
+            bottom: 16px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            background: #e0efeb;
+            border: 1px solid #b9d9cf;
+            color: var(--primary);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        #message:empty {
+            display: none;
+        }
+
+        #message.error {
+            background: #fceceb;
+            border-color: #edc7c4;
+            color: #a13c38;
+        }
+
+        #status {
+            color: var(--muted);
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .status-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            .page-heading {
+                font-size: 27px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding: 20px 14px;
+            }
+
+            section {
+                padding: 18px;
+            }
+
+            .status-card {
+                padding: 14px;
+            }
+
+            .status-card strong {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <script defer src="/dashboard/assets/mode-switch.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <h1>MyoControl</h1>
+            <p>Gesture · Rehabilitation monitoring</p>
+        </div>
+
+        <div class="mode-badge" id="modeBadge">
+            Connecting
+        </div>
+    </header>
+
+<nav aria-label="Main navigation">
+    <a href="/dashboard#overview">Overview</a>
+    <a href="/dashboard#monitor">Live monitoring</a>
+    <a href="/dashboard#history">History</a>
+    <a href="/dashboard#diagnostics">Diagnostics</a>
+    <a href="/controls" class="active" aria-current="page">Controls</a>
+</nav>
+
+    <main>
+
+        <div class="eyebrow">
+            Device / Control center
+        </div>
+
+        <h1 class="page-heading">
+            Playback &amp; session controls
+        </h1>
+
+        <p class="description">
+            Manage recorded-data playback, configure playback
+            speed and test system behavior.
+        </p>
+
+        <div class="notice">
+            Development environment only. These controls do not
+            operate physical rehabilitation hardware or provide
+            clinical assessments.
+        </div>
+
+        <!-- Playback controls -->
+
+        <section>
+
+            <h2>Data source &amp; playback</h2>
+
+            <p>
+                Control the source independently without shutting
+                down the IoT platform.
+            </p>
+
+            <div class="status-grid">
+
+                <div class="status-card">
+                    <span>Operating mode</span>
+                    <strong id="modeValue">--</strong>
+                </div>
+
+                <div class="status-card">
+                    <span>Playback state</span>
+                    <strong id="stateValue">--</strong>
+                </div>
+
+                <div class="status-card">
+                    <span>Elapsed source time</span>
+                    <strong id="elapsedValue">--</strong>
+                </div>
+
+                <div class="status-card">
+                    <span>Playback speed</span>
+                    <strong id="speedValue">--</strong>
+                </div>
+
+            </div>
+
+            <div id="actions" class="button-group"></div>
+
+            <div class="speed-control">
+
+                <label for="speed">
+                    Playback speed
+                </label>
+
+                <input
+                    id="speed"
+                    type="number"
+                    min="0.1"
+                    max="20"
+                    step="0.1"
+                    value="1"
+                >
+
+                <button id="apply">
+                    Apply speed
+                </button>
+
+                <div class="button-group">
+
+                    <button
+                        class="secondary"
+                        data-speed="0.5">
+                        0.5x
+                    </button>
+
+                    <button
+                        class="secondary"
+                        data-speed="1">
+                        1x
+                    </button>
+
+                    <button
+                        class="secondary"
+                        data-speed="5">
+                        5x
+                    </button>
+
+                    <button
+                        class="secondary"
+                        data-speed="10">
+                        10x
+                    </button>
+
+                </div>
+
+            </div>
+
+            <pre id="status">Connecting to backend...</pre>
+
+        </section>
+
+        <!-- Simulation controls -->
+
+        <div id="simulation" hidden>
+
+            <section>
+
+                <h2>Sensor fault injection</h2>
+
+                <p>
+                    Test whether the platform remains operational
+                    when individual sensors fail.
+                </p>
+
+                <div id="faults"></div>
+
+            </section>
+
+            <section>
+
+                <h2>Demonstration rehabilitation session</h2>
+
+                <p>
+                    All signals and manually selected results
+                    are synthetic and stored in a separate
+                    simulation database.
+                </p>
+
+                <h3>Select exercise</h3>
+
+                <div class="session-actions">
+
+                    <select id="exercise"></select>
+
+                    <button id="startSession">
+                        Start demo session
+                    </button>
+
+                </div>
+
+                <h3>Record synthetic assessment</h3>
+
+                <div class="session-actions">
+
+                    <select id="label">
+
+                        <option value="CORRECT">
+                            Correct
+                        </option>
+
+                        <option value="TOO_SMALL">
+                            Too small
+                        </option>
+
+                        <option value="TOO_FAST">
+                            Too fast
+                        </option>
+
+                        <option value="COMPENSATION">
+                            Compensation
+                        </option>
+
+                        <option value="WRONG_MOTION">
+                            Wrong motion
+                        </option>
+
+                        <option value="NOT_SURE">
+                            Not sure
+                        </option>
+
+                    </select>
+
+                    <button id="record">
+                        Record synthetic result
+                    </button>
+
+                    <button id="stopSession" class="danger">
+                        Stop session
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <p id="message" role="status"></p>
+
+    </main>
+
+    <footer>
+        MyoControl · Gesture Rehabilitation IoT Platform
+    </footer>
+
+    <script>
+
+        const $ = id => document.getElementById(id);
+
+        let commandPending = false;
+
+        async function request(path, body) {
+
+            const options = body === undefined
+                ? {}
+                : {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(body)
+                };
+
+            const response = await fetch(path, options);
+
+            if (!response.ok) {
+
+                let detail = await response.text();
+
+                try {
+                    const parsed = JSON.parse(detail);
+
+                    detail = typeof parsed.detail === "string"
+                        ? parsed.detail
+                        : JSON.stringify(parsed.detail ?? parsed);
+
+                } catch (_) {
+                    // Keep the original error response.
+                }
+
+                throw new Error(detail);
+            }
+
+            return response.json();
+        }
+
+        function showMessage(message, error = false) {
+
+            $("message").textContent = message;
+
+            $("message").classList.toggle(
+                "error",
+                error
+            );
+        }
+
+        function formatElapsed(value) {
+
+            const seconds = Number(value);
+
+            if (!Number.isFinite(seconds) || seconds < 0) {
+                return "--";
+            }
+
+            const minutes = Math.floor(seconds / 60);
+            const remaining = Math.floor(seconds % 60);
+
+            return `${minutes}:${String(remaining).padStart(2, "0")}`;
+        }
+
+        async function refresh() {
+
+            try {
+
+                const s = await request("/api/control");
+
+                const faults = Array.isArray(s.faults)
+                    ? s.faults
+                    : [];
+
+                $("modeValue").textContent = s.mode;
+                $("stateValue").textContent = s.status;
+
+                $("elapsedValue").textContent =
+                    formatElapsed(s.elapsed);
+
+                $("speedValue").textContent =
+                    `${s.speed}x`;
+
+                $("modeBadge").textContent =
+                    s.mode === "simulation"
+                        ? "Simulation mode"
+                        : "Recorded replay";
+
+                $("simulation").hidden =
+                    s.mode !== "simulation";
+
+                $("status").textContent =
+                    `Active faults: ${faults.join(", ") || "none"}` +
+                    (s.error ? `\nError: ${s.error}` : "");
+
+                for (const sensor of ["imu", "emg", "camera"]) {
+
+                    const indicator =
+                        $(`fault-status-${sensor}`);
+
+                    if (!indicator) {
+                        continue;
+                    }
+
+                    const failed = faults.includes(sensor);
+
+                    indicator.textContent = failed
+                        ? "Failure injected"
+                        : "No injected failure";
+
+                    indicator.style.color = failed
+                        ? "#a13c38"
+                        : "#126d65";
+                }
+
+                const allowedActions = {
+                    idle: ["start", "restart"],
+                    running: ["pause", "restart", "stop"],
+                    paused: ["resume", "restart", "stop"],
+                    stopped: ["start", "restart"],
+                    completed: ["start", "restart"],
+                    error: ["restart", "stop"]
+                };
+
+                const allowed = allowedActions[s.status];
+
+                document.querySelectorAll(
+                    "[data-action]"
+                ).forEach(button => {
+
+                    button.disabled =
+                        commandPending ||
+                        (allowed
+                            ? !allowed.includes(
+                                button.dataset.action
+                            )
+                            : false);
+
+                });
+
+            } catch (error) {
+
+                $("status").textContent =
+                    `Connection error: ${error.message}`;
+
+                $("modeBadge").textContent =
+                    "Disconnected";
+
+                $("stateValue").textContent =
+                    "Unavailable";
+            }
+        }
+
+        async function send(path, body) {
+
+            if (commandPending) {
+                return;
+            }
+
+            commandPending = true;
+
+            try {
+
+                await request(path, body);
+
+                showMessage("Command accepted successfully.");
+
+            } catch (error) {
+
+                showMessage(error.message, true);
+
+            } finally {
+
+                commandPending = false;
+
+                await refresh();
+            }
+        }
+
+        function createButton(
+            parent,
+            label,
+            handler,
+            className = ""
+        ) {
+
+            const button =
+                document.createElement("button");
+
+            button.textContent = label;
+            button.className = className;
+            button.onclick = handler;
+
+            parent.appendChild(button);
+
+            return button;
+        }
+
+        // Playback actions
+
+        const actions = [
+            ["start", "Start playback", ""],
+            ["pause", "Pause", "secondary"],
+            ["resume", "Resume", "secondary"],
+            ["restart", "Restart", "secondary"],
+            ["stop", "Stop", "danger"]
+        ];
+
+        for (const [action, label, style] of actions) {
+
+            const button = createButton(
+                $("actions"),
+                label,
+                () => send("/api/control", { action }),
+                style
+            );
+
+            button.dataset.action = action;
+        }
+
+        // Playback speed
+
+        function applySpeed(value) {
+
+            const speed = Number(value);
+
+            if (
+                !Number.isFinite(speed) ||
+                speed < 0.1 ||
+                speed > 20
+            ) {
+
+                showMessage(
+                    "Playback speed must be between 0.1 and 20.",
+                    true
+                );
+
+                return;
+            }
+
+            $("speed").value = speed;
+
+            send("/api/control", {
+                action: "speed",
+                speed
+            });
+        }
+
+        $("apply").onclick = () => {
+            applySpeed($("speed").value);
+        };
+
+        document.querySelectorAll(
+            "[data-speed]"
+        ).forEach(button => {
+
+            button.onclick = () => {
+                applySpeed(button.dataset.speed);
+            };
+
+        });
+
+        // Sensor fault controls
+
+        for (const sensor of ["imu", "emg", "camera"]) {
+
+            const row = document.createElement("div");
+            row.className = "fault-row";
+
+            const info = document.createElement("div");
+
+            const name = document.createElement("strong");
+            name.textContent = sensor.toUpperCase();
+
+            const status = document.createElement("span");
+
+            status.className = "fault-status";
+            status.id = `fault-status-${sensor}`;
+            status.textContent = "Waiting for status";
+
+            info.append(name, status);
+
+            const buttons = document.createElement("div");
+            buttons.className = "button-group";
+
+            createButton(
+                buttons,
+                "Inject failure",
+                () => send("/api/control/fault", {
+                    sensor,
+                    enabled: true
+                }),
+                "danger"
+            );
+
+            createButton(
+                buttons,
+                "Restore",
+                () => send("/api/control/fault", {
+                    sensor,
+                    enabled: false
+                }),
+                "secondary"
+            );
+
+            row.append(info, buttons);
+
+            $("faults").appendChild(row);
+        }
+
+        // Load supported exercises
+
+        request("/api/exercises")
+            .then(exercises => {
+
+                exercises.forEach(exercise => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = exercise.id;
+
+                    option.textContent =
+                        `${exercise.id} — ${exercise.name}`;
+
+                    $("exercise").appendChild(option);
+                });
+
+            })
+            .catch(error => {
+                showMessage(error.message, true);
+            });
+
+        // Demonstration sessions
+
+        $("startSession").onclick = () => {
+
+            send("/api/demo/session/start", {
+                exercise: $("exercise").value
+            });
+
+        };
+
+        $("record").onclick = () => {
+
+            send("/api/demo/session/result", {
+                prediction: $("label").value
+            });
+
+        };
+
+        $("stopSession").onclick = () => {
+
+            send("/api/demo/session/stop", {});
+
+        };
+
+        // Periodic status updates
+
+        refresh();
+
+        setInterval(refresh, 1000);
+
+    </script>
+
+</body>
+
+</html>
+

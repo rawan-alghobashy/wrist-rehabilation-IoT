@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>MyoControl | Rehabilitation monitoring</title>
+
+    <link rel="stylesheet" href="/dashboard/assets/style.css">
+    <script defer src="/dashboard/assets/app.js"></script>
+    <script defer src="/dashboard/assets/mode-switch.js"></script>
+</head>
+
+<body>
+
+    <!-- Application header -->
+
+    <header>
+
+        <div>
+            <strong>MyoControl</strong>
+
+            <small>
+                GESTURE · REHABILITATION MONITORING
+            </small>
+        </div>
+
+        <span id="mode" class="tag">
+            Connecting
+        </span>
+
+    </header>
+
+    <main>
+
+        <!-- Main navigation -->
+
+        <nav aria-label="Main navigation">
+
+            <a href="#overview">Overview</a>
+
+            <a href="#monitor">Live monitoring</a>
+
+            <a href="#history">History</a>
+
+            <a href="#diagnostics">Diagnostics</a>
+
+            <a href="/controls">Controls</a>
+
+        </nav>
+
+        <!-- Rehabilitation overview -->
+
+        <section id="overview">
+
+            <p class="eyebrow">
+                DEVICE / MYOCONTROL-01
+            </p>
+
+            <h1>Rehabilitation overview</h1>
+
+            <p id="notice" role="status">
+                Waiting for the first sensor snapshot.
+            </p>
+
+            <div class="cards" id="sensors"></div>
+
+        </section>
+
+        <!-- Live sensor monitoring -->
+
+        <section id="monitor">
+
+            <h2>Sensor monitoring</h2>
+
+            <p class="muted">
+                Latest-value monitoring, not a full-rate clinical
+                waveform. Horizontal axis: recorded sensor time.
+            </p>
+
+            <div class="two">
+
+                <!-- EMG -->
+
+                <article>
+
+                    <h3>
+                        EMG voltage
+                        <span id="emgValue"></span>
+                    </h3>
+
+                    <canvas
+                        id="emg"
+                        aria-label="EMG voltage history"
+                        role="img">
+                    </canvas>
+
+                </article>
+
+                <!-- Accelerometer -->
+
+                <article>
+
+                    <h3>Acceleration (g)</h3>
+
+                    <canvas
+                        id="imu"
+                        aria-label="Acceleration history"
+                        role="img">
+                    </canvas>
+
+                    <p class="legend">
+                        X — teal · Y — blue · Z — amber
+                    </p>
+
+                </article>
+
+                <!-- Gyroscope -->
+
+                <article>
+
+                    <h3>Gyroscope (degrees/s)</h3>
+
+                    <canvas
+                        id="gyro"
+                        aria-label="Gyroscope history"
+                        role="img">
+                    </canvas>
+
+                    <p class="legend">
+                        X — teal · Y — blue · Z — amber
+                    </p>
+
+                </article>
+
+                <!-- Camera and hand tracking -->
+
+                <article>
+
+                    <h3>Hand tracking</h3>
+
+                    <canvas
+                        id="hand"
+                        aria-label="Recorded hand landmarks"
+                        role="img">
+                    </canvas>
+
+                    <p id="handStatus">
+                        Waiting for camera
+                    </p>
+
+                </article>
+
+            </div>
+
+            <!-- Active rehabilitation session -->
+
+            <article>
+
+                <h3>Current rehabilitation session</h3>
+
+                <div id="current">
+                    No active session
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Rehabilitation history -->
+
+        <section id="history">
+
+            <h2>Rehabilitation history</h2>
+
+            <p class="muted">
+                Recorded annotations are separate from model
+                predictions. Exercise groups are not necessarily
+                separate visits.
+            </p>
+
+            <button id="refresh">
+                Refresh history
+            </button>
+
+            <p id="historyStatus" role="status"></p>
+
+            <div class="tablewrap">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Exercise</th>
+                            <th>Source</th>
+                            <th>Status</th>
+                            <th>Repetitions</th>
+                            <th>Predicted correct</th>
+                            <th>Details</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="sessions"></tbody>
+
+                </table>
+
+            </div>
+
+            <!-- Individual session details -->
+
+            <article id="details" hidden>
+
+                <h3 id="detailTitle"></h3>
+
+                <div class="tablewrap">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Rep</th>
+                                <th>Annotation</th>
+                                <th>Prediction</th>
+                                <th>Confidence</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="reps"></tbody>
+
+                    </table>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- System diagnostics -->
+
+        <section id="diagnostics">
+
+            <h2>System diagnostics</h2>
+
+            <div class="cards" id="connections"></div>
+
+            <article>
+
+                <h3>Database records</h3>
+
+                <div id="stats">
+                    Waiting for database
+                </div>
+
+            </article>
+
+            <article>
+
+                <h3>Recent system events</h3>
+
+                <div id="events"></div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Local monitoring interface · Not a clinical diagnostic tool
+    </footer>
+
+</body>
+
+</html>

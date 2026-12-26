@@ -1,0 +1,31 @@
+﻿# Virtual environments
+.venv/
+.venv-iot/
+.venv-iot-pi/
+venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Runtime and databases
+runtime/
+*.db
+*.db-wal
+*.db-shm
+
+# Recorded participant data
+data/
+
+# AI artifacts
+models/
+results/
+*.joblib
+
+# Large videos
+*.mp4
+
+# Credentials
+.env
+.env.*
